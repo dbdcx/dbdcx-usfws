@@ -1,0 +1,120 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "id": 72,
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [-80.079938, 26.327078],
+       [-80.080798, 26.258881],
+       [-80.117941, 26.10145],
+       [-80.124652, 25.808395],
+       [-80.13292, 25.841818],
+       [-80.147195, 25.810234],
+       [-80.079938, 26.327078]
+      ]
+     ],
+     [
+      [
+       [-80.086728, 26.323539],
+       [-80.082986, 26.325075],
+       [-80.088589, 26.32431],
+       [-80.086728, 26.323539]
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "OBJECTID": 72,
+    "singlmulti": "SINGLE",
+    "comname": "West Indian Manatee",
+    "sciname": "Trichechus manatus",
+    "spcode": "A007",
+    "vipcode": "V01",
+    "unit": "Please check current species specific shapefile",
+    "subunit": "Please check current species specific shapefile",
+    "unitname": "Please check current species specific shapefile",
+    "status": "Proposed",
+    "leadoffice": 41411,
+    "coopoffice": "Please check current species specific shapefile",
+    "coopofmore": "Please check current species specific shapefile",
+    "fedreg": "89FR78134 78198",
+    "pubdate": "20240924",
+    "effectdate": "Please check current species specific shapefile",
+    "vacatedate": "Please check current species specific shapefile",
+    "accuracy": "Please check current species specific shapefile",
+    "source_id": 1100,
+    "entity_id": 7,
+    "subunitname": "Please check current species specific shapefile",
+    "objectid_1": 145,
+    "listing_status": "Threatened",
+    "GlobalID": "0df094e0-2cf8-4f1f-b194-0a24014e7f23",
+    "Shape__Area": 10087737324.456055,
+    "Shape__Length": 26052705.77777087
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 104,
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [-97.269581, 26.562372],
+       [-97.204969, 26.342767],
+       [-97.169879, 26.153548],
+       [-97.185575, 26.153389],
+       [-97.213868, 26.285683],
+       [-97.265233, 26.346751],
+       [-97.269581, 26.562372]
+      ]
+     ],
+     [
+      [
+       [-83.054083, 29.132608],
+       [-83.024937, 29.135683],
+       [-83.034877, 29.140821],
+       [-83.023884, 29.175163],
+       [-82.983541, 29.207351],
+       [-82.907791, 29.190828],
+       [-83.054083, 29.132608]
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "OBJECTID": 104,
+    "singlmulti": "SINGLE",
+    "comname": "rufa red knot",
+    "sciname": "Calidris canutus rufa",
+    "spcode": "B0DM",
+    "vipcode": "V01",
+    "unit": "Please check current species specific shapefile",
+    "subunit": "Please check current species specific shapefile",
+    "unitname": "Please check current species specific shapefile",
+    "status": "Proposed",
+    "leadoffice": 52421,
+    "coopoffice": "Please check current species specific shapefile",
+    "coopofmore": "Please check current species specific shapefile",
+    "fedreg": "88FR22530 22693",
+    "pubdate": "20230413",
+    "effectdate": "Please check current species specific shapefile",
+    "vacatedate": "Please check current species specific shapefile",
+    "accuracy": "Please check current species specific shapefile",
+    "source_id": 2094,
+    "entity_id": 8621,
+    "subunitname": "Please check current species specific shapefile",
+    "objectid_1": 813,
+    "listing_status": "Threatened",
+    "GlobalID": "bdfe7aa4-e902-4bc8-ac2c-1d73ed2aa33b",
+    "Shape__Area": 3790244387.779297,
+    "Shape__Length": 6730325.096998552
+   }
+  }
+ ]
+}

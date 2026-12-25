@@ -1,0 +1,119 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "id": 136,
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [-79.409984, 33.142517],
+       [-79.412724, 33.144811],
+       [-79.412724, 33.147105],
+       [-79.409984, 33.147105],
+       [-79.409984, 33.149399],
+       [-79.407244, 33.149399],
+       [-79.409984, 33.142517]
+      ]
+     ],
+     [
+      [
+       [-79.834663, 32.961094],
+       [-79.834663, 32.963393],
+       [-79.834663, 32.965692],
+       [-79.834663, 32.96799],
+       [-79.831923, 32.96799],
+       [-79.799045, 32.981781],
+       [-79.834663, 32.961094]
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "OBJECTID": 136,
+    "singlmulti": "SINGLE",
+    "comname": "Frosted Flatwoods salamander",
+    "sciname": "Ambystoma cingulatum",
+    "spcode": "D013",
+    "vipcode": "V01",
+    "entity_id": 199,
+    "unit": "Please check current species specific shapefile",
+    "subunit": "Please check current species specific shapefile",
+    "unitname": "Please check current species specific shapefile",
+    "subunitname": "Please check current species specific shapefile",
+    "status": "Final",
+    "leadoffice": 41411,
+    "coopoffice": "Please check current species specific shapefile",
+    "coopofmore": "Please check current species specific shapefile",
+    "fedreg": "74FR6700 6774",
+    "pubdate": "20090210",
+    "effectdate": "Please check current species specific shapefile",
+    "vacatedate": "Please check current species specific shapefile",
+    "accuracy": "Please check current species specific shapefile",
+    "source_id": 1340,
+    "objectid_1": 224,
+    "listing_status": "Threatened",
+    "GlobalID": "2a359a92-62ac-4dac-90e4-844510b375f0",
+    "Shape__Area": 125215713.17773438,
+    "Shape__Length": 215080.40496670597
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 475,
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [-84.495167, 33.417379],
+       [-84.495167, 33.419666],
+       [-84.492427, 33.419666],
+       [-84.492427, 33.417379],
+       [-84.495167, 33.417379]
+      ]
+     ],
+     [
+      [
+       [-84.503387, 33.403657],
+       [-84.503387, 33.405944],
+       [-84.500647, 33.405944],
+       [-84.500647, 33.403657],
+       [-84.503387, 33.403657]
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "OBJECTID": 475,
+    "singlmulti": "SINGLE",
+    "comname": "Shinyrayed pocketbook",
+    "sciname": "Hamiota subangulata",
+    "spcode": "F02Y",
+    "vipcode": "I01",
+    "entity_id": 373,
+    "unit": "Please check current species specific shapefile",
+    "subunit": "Please check current species specific shapefile",
+    "unitname": "Please check current species specific shapefile",
+    "subunitname": "Please check current species specific shapefile",
+    "status": "Final",
+    "leadoffice": 41411,
+    "coopoffice": "Please check current species specific shapefile",
+    "coopofmore": "Please check current species specific shapefile",
+    "fedreg": "72FR64286 64340",
+    "pubdate": "20071115",
+    "effectdate": "Please check current species specific shapefile",
+    "vacatedate": "Please check current species specific shapefile",
+    "accuracy": "Please check current species specific shapefile",
+    "source_id": 314,
+    "objectid_1": 833,
+    "listing_status": "Endangered",
+    "GlobalID": "fcdf28ac-4fd9-4ee7-a3ad-68b0dabdf34c",
+    "Shape__Area": 98964157.80664062,
+    "Shape__Length": 4063732.8178282776
+   }
+  }
+ ]
+}

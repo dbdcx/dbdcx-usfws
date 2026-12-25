@@ -1,0 +1,19 @@
+# Hyper knows the columns of every function. No row is asked for, so no request is sent
+query N
+SELECT count(*) FROM (SELECT * FROM usfws_critical_habitat_final_critical_habitat_features('-84.5,30.0,-83.5,31.0') LIMIT 0)
+----
+0
+
+query N
+SELECT count(*) FROM (SELECT * FROM usfws_critical_habitat_proposed_critical_habitat_features('-84.5,30.0,-83.5,31.0') LIMIT 0)
+----
+0
+
+query N
+SELECT count(*) FROM (SELECT * FROM usfws_wetlands('-90.35,32.20,-90.05,32.45') LIMIT 0)
+----
+0
+
+# No bbox
+statement error 42P13 user
+SELECT * FROM usfws_critical_habitat_final_critical_habitat_features('1,2,3')

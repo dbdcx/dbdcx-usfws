@@ -1,0 +1,47 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "id": 6220770,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [-90.164, 32.257],
+      [-90.167, 32.259],
+      [-90.167, 32.256],
+      [-90.164, 32.257]
+     ]
+    ]
+   },
+   "properties": {
+    "OBJECTID": 6220770,
+    "WETLAND_TYPE": "Lake",
+    "ATTRIBUTE": "L1UBH",
+    "ACRES": 21.39004005960929
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 6220771,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [-90.171, 32.284],
+      [-90.169, 32.288],
+      [-90.172, 32.287],
+      [-90.171, 32.284]
+     ]
+    ]
+   },
+   "properties": {
+    "OBJECTID": 6220771,
+    "WETLAND_TYPE": "Lake",
+    "ATTRIBUTE": "L1UBH",
+    "ACRES": 27.977134976081476
+   }
+  }
+ ]
+}
