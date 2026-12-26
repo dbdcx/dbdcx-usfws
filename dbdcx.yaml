@@ -15,7 +15,7 @@ functions:
     description: "Final Critical Habitat Features."
     parameters:
       - name: bbox
-        type: varchar
+        type: {name: array, element: double}
       - name: where
         type: varchar
         optional: true
@@ -31,7 +31,7 @@ functions:
     description: "Proposed Critical Habitat Features."
     parameters:
       - name: bbox
-        type: varchar
+        type: {name: array, element: double}
       - name: where
         type: varchar
         optional: true
@@ -47,7 +47,7 @@ functions:
     description: "National Wetlands Inventory."
     parameters:
       - name: bbox
-        type: varchar
+        type: {name: array, element: double}
       - name: where
         type: varchar
         optional: true
@@ -62,7 +62,7 @@ examples:
     statements:
       - |
         SELECT *
-        FROM usfws_critical_habitat_final_critical_habitat_features('-84.5,30.0,-83.5,31.0')
+        FROM usfws_critical_habitat_final_critical_habitat_features(ARRAY[-84.5, 30.0, -83.5, 31.0])
         LIMIT 10
   - title: "Proposed Critical Habitat Features"
     description: The first 10 rows in a bounding box.
@@ -70,7 +70,7 @@ examples:
     statements:
       - |
         SELECT *
-        FROM usfws_critical_habitat_proposed_critical_habitat_features('-84.5,30.0,-83.5,31.0')
+        FROM usfws_critical_habitat_proposed_critical_habitat_features(ARRAY[-84.5, 30.0, -83.5, 31.0])
         LIMIT 10
   - title: "National Wetlands Inventory"
     description: The first 10 rows in a bounding box.
@@ -78,5 +78,5 @@ examples:
     statements:
       - |
         SELECT *
-        FROM usfws_wetlands('-90.35,32.20,-90.05,32.45')
+        FROM usfws_wetlands(ARRAY[-90.35, 32.20, -90.05, 32.45])
         LIMIT 10

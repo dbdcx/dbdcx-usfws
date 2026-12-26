@@ -12,7 +12,7 @@ A [dbdcx](https://github.com/dbdcx/dbdc-extension-sdk) extension. The wetlands o
 habitats of its threatened and endangered species, from the Fish and Wildlife Service. [More](docs/usfws.md).
 
 ```sql
-SELECT * FROM usfws_critical_habitat_final_critical_habitat_features('-84.5,30.0,-83.5,31.0') LIMIT 10
+SELECT * FROM usfws_critical_habitat_final_critical_habitat_features(ARRAY[-84.5, 30.0, -83.5, 31.0]) LIMIT 10
 ```
 
 ```sh

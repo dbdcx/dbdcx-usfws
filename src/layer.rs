@@ -1,6 +1,8 @@
 //! The table functions, each of which reads a layer of layers.rs.
 
 use dbdcx::Error;
+use dbdcx::arrow_array::cast::AsArray;
+use dbdcx::arrow_array::types::Float64Type;
 use dbdcx::arrow_buffer::Buffer;
 use dbdcx::functions::{Description, Function, HostContext, Metadata, RunContext, Unit, Work, Worker};
 
@@ -28,16 +30,22 @@ fn called(metadata: &Metadata) -> Result<&'static Layer, Error> {
     layer.ok_or_else(|| Error::new(format!("there is no layer {name}")))
 }
 
-/// `west,south,east,north` in degrees.
-fn check_bbox(text: &str) -> Result<(), Error> {
-    let numbers: Option<Vec<f64>> = text.split(',').map(|part| part.trim().parse().ok()).collect();
-    match numbers.as_deref() {
-        Some([west, south, east, north]) if west < east && south < north => Ok(()),
-        _ => {
-            let expected = "'west,south,east,north' in degrees, west < east and south < north";
-            Err(Error::new(format!("bbox must be {expected}, not '{text}'")))
+/// `west,south,east,north` of a bbox in degrees.
+fn envelope(bbox: &[Option<f64>]) -> Result<String, Error> {
+    match bbox {
+        [Some(west), Some(south), Some(east), Some(north)] if west < east && south < north => {
+            Ok(format!("{west},{south},{east},{north}"))
         }
+        _ => Err(Error::new(
+            "bbox must be ARRAY[west, south, east, north] in degrees, west < east and south < north",
+        )),
     }
+}
+
+fn bbox(call: &Metadata) -> Result<String, Error> {
+    let argument = call.constant_argument(0)?;
+    let numbers = argument.as_list::<i32>().value(0);
+    envelope(&numbers.as_primitive::<Float64Type>().iter().collect::<Vec<_>>())
 }
 
 /// The length of the names of the fields up to which a request names them. The rest of the URL needs room as well.
@@ -46,8 +54,7 @@ const MAX_FIELDS: usize = 800;
 /// The query for the arguments of a call, and the features per page.
 fn query(call: &Metadata) -> Result<(Url, u64), Error> {
     let layer = called(call)?;
-    let bbox = call.string_argument(0)?;
-    check_bbox(&bbox)?;
+    let bbox = bbox(call)?;
     let fields = layer.columns.iter().filter(|(_, kind)| *kind != Type::Geometry);
     let mut fields = fields.map(|(name, _)| *name).collect::<Vec<_>>().join(",");
     // ArcGIS answers 404 if the query of the URL is longer than 2048 bytes
@@ -86,9 +93,9 @@ fn query(call: &Metadata) -> Result<(Url, u64), Error> {
 }
 
 impl Function for ReadLayer {
-    /// The columns are known, so planning needs no requests.
+    /// The columns are known, so planning needs no requests, and no arguments: SQL can compute them later, e.g.
+    /// `now()` or an array.
     async fn describe_call(call: &Metadata, _: &HostContext) -> Result<Description, Error> {
-        query(call)?;
         Ok(Description {
             progress: Unit::Rows,
             ..Description::from_schema(&value::schema(called(call)?.columns))?
@@ -116,9 +123,18 @@ mod tests {
 
     #[test]
     fn a_bbox_is_west_south_east_north() {
-        assert!(check_bbox("-90.2, 32.29,-90.17,32.31").is_ok());
-        for text in ["", "1,2,3", "1,2,3,4,5", "3,2,1,4", "1,4,3,2", "a,b,c,d", "0,0,NaN,1"] {
-            assert!(check_bbox(text).is_err(), "{text}");
+        let text = |bbox: &[f64]| envelope(&bbox.iter().copied().map(Some).collect::<Vec<_>>());
+        assert_eq!(text(&[-90.2, 32.29, -90.17, 33.0]).unwrap(), "-90.2,32.29,-90.17,33");
+        for bbox in [
+            &[][..],
+            &[1.0, 2.0, 3.0],
+            &[1.0, 2.0, 3.0, 4.0, 5.0],
+            &[3.0, 2.0, 1.0, 4.0],
+            &[1.0, 4.0, 3.0, 2.0],
+            &[0.0, 0.0, f64::NAN, 1.0],
+        ] {
+            assert!(text(bbox).is_err(), "{bbox:?}");
         }
+        assert!(envelope(&[Some(0.0), Some(0.0), None, Some(1.0)]).is_err());
     }
 }

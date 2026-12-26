@@ -28,12 +28,12 @@ The host has to grant the functions the origins `https://services.arcgis.com` an
 `usfws_critical_habitat_final_critical_habitat_features(bbox, where => …, max_allowable_offset => …, page_size => …)`: Final Critical Habitat Features.
 
 ```sql
-SELECT * FROM usfws_critical_habitat_final_critical_habitat_features('-84.5,30.0,-83.5,31.0') LIMIT 10
+SELECT * FROM usfws_critical_habitat_final_critical_habitat_features(ARRAY[-84.5, 30.0, -83.5, 31.0]) LIMIT 10
 ```
 
 | Argument | Type | Default | |
 | --- | --- | --- | --- |
-| `bbox` | varchar | required | west,south,east,north in EPSG:4326 |
+| `bbox` | double[] | required | `ARRAY[west, south, east, north]` in EPSG:4326 |
 | `where` | varchar |  | ArcGIS WHERE clause on the layer's fields (not sent when NULL) |
 | `max_allowable_offset` | double | 0.0001 | simplify geometry by this many degrees (0.0001 is about 10 m); 0 for full detail; at least 0 |
 | `page_size` | bigint | 1000 | features per request (the service's maxRecordCount is 1000); at least 1 |
@@ -73,12 +73,12 @@ SELECT * FROM usfws_critical_habitat_final_critical_habitat_features('-84.5,30.0
 `usfws_critical_habitat_proposed_critical_habitat_features(bbox, where => …, max_allowable_offset => …, page_size => …)`: Proposed Critical Habitat Features.
 
 ```sql
-SELECT * FROM usfws_critical_habitat_proposed_critical_habitat_features('-84.5,30.0,-83.5,31.0') LIMIT 10
+SELECT * FROM usfws_critical_habitat_proposed_critical_habitat_features(ARRAY[-84.5, 30.0, -83.5, 31.0]) LIMIT 10
 ```
 
 | Argument | Type | Default | |
 | --- | --- | --- | --- |
-| `bbox` | varchar | required | west,south,east,north in EPSG:4326 |
+| `bbox` | double[] | required | `ARRAY[west, south, east, north]` in EPSG:4326 |
 | `where` | varchar |  | ArcGIS WHERE clause on the layer's fields (not sent when NULL) |
 | `max_allowable_offset` | double | 0.0001 | simplify geometry by this many degrees (0.0001 is about 10 m); 0 for full detail; at least 0 |
 | `page_size` | bigint | 1000 | features per request (the service's maxRecordCount is 1000); at least 1 |
@@ -118,12 +118,12 @@ SELECT * FROM usfws_critical_habitat_proposed_critical_habitat_features('-84.5,3
 `usfws_wetlands(bbox, where => …, page_size => …)`: National Wetlands Inventory.
 
 ```sql
-SELECT * FROM usfws_wetlands('-90.35,32.20,-90.05,32.45') LIMIT 10
+SELECT * FROM usfws_wetlands(ARRAY[-90.35, 32.20, -90.05, 32.45]) LIMIT 10
 ```
 
 | Argument | Type | Default | |
 | --- | --- | --- | --- |
-| `bbox` | varchar | required | west,south,east,north in EPSG:4326 |
+| `bbox` | double[] | required | `ARRAY[west, south, east, north]` in EPSG:4326 |
 | `where` | varchar |  | ArcGIS WHERE clause on the layer's fields |
 | `page_size` | bigint | 500 | features per request (the layer's maxRecordCount is 500); at least 1 |
 
