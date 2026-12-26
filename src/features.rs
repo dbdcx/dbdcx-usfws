@@ -76,7 +76,7 @@ pub async fn read(columns: &[Column], mut pages: Pages, worker: &mut Worker) -> 
         pages.count(features.len() as u64, more);
         rows += features.len();
         for part in parts(&features) {
-            worker.emit_rows(&value::rows(&parse(part)?, columns)?).await?;
+            worker.yield_rows(&value::rows(&parse(part)?, columns)?).await?;
             worker.progress(part.len() as u64);
         }
     }
