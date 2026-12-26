@@ -141,8 +141,8 @@ Planning sends no requests: the columns are part of the extension, and wrong arg
 
 One worker asks the ArcGIS server for pages of GeoJSON with only the columns of the function, or with
 all fields if their names are too long for a URL. It asks for one page, then for 2
-and 4 at a time, until a page is not full and the server does not say that there is more. Features are parsed one by one, so
-the memory has the texts of the pages, but not their parsed features.
+and 4 at a time, until a page is not full and the server does not say that there is more. Features are parsed a few
+MB at a time, because they take several times the memory of their text.
 
 Requests are sent up to 3 times if they fail or the server answers 500, 502, 503 or 504. Events for the log of the host are
 `read`, with the `rows`, and `retry`, with the `url` and the `status`.
