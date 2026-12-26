@@ -3,7 +3,7 @@ title: "USFWS: U.S. Wetlands and Critical Habitats"
 description: >
   The wetlands of the United States and the critical habitats of its threatened and endangered species, from the Fish
   and Wildlife Service.
-version: 0.0.2
+version: 0.0.3
 logo:
   light_theme: logo/light.svg
   dark_theme: logo/dark.svg
