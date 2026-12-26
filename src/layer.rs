@@ -2,7 +2,7 @@
 
 use dbdcx::Error;
 use dbdcx::arrow_buffer::Buffer;
-use dbdcx::functions::{Description, Function, HostContext, Metadata, RunContext, TableWork, Unit, Worker};
+use dbdcx::functions::{Description, Function, HostContext, Metadata, RunContext, Unit, Work, Worker};
 
 use crate::features;
 use crate::http::Url;
@@ -96,7 +96,7 @@ impl Function for ReadLayer {
     }
 
     async fn run(call: &Metadata, cx: &mut RunContext) -> Result<(), Error> {
-        cx.yield_work(TableWork::new(read).constant_state(call.bytes()).produces_output())
+        cx.yield_work(Work::new(read).constant_state(call.bytes()).produces_output())
             .await?;
         Ok(())
     }
