@@ -16,15 +16,21 @@ functions:
     parameters:
       - name: bbox
         type: {name: array, element: double}
+        description: The area as ARRAY[west, south, east, north] in degrees of longitude and latitude.
       - name: where
         type: varchar
         optional: true
+        description: An ArcGIS WHERE clause on the fields of the layer. Without it, all features of the area.
       - name: max_allowable_offset
         type: double
         optional: true
+        description: >
+          How far the outlines may move when they are simplified, in degrees: 0.0001, the default, is about 10 m, and
+          0 keeps every detail.
       - name: page_size
         type: bigint
         optional: true
+        description: The features per request, at least 1. Without it, 1000. The service returns at most 1000.
 
   - name: usfws_critical_habitat_proposed_critical_habitat_features
     kind: table
@@ -32,15 +38,21 @@ functions:
     parameters:
       - name: bbox
         type: {name: array, element: double}
+        description: The area as ARRAY[west, south, east, north] in degrees of longitude and latitude.
       - name: where
         type: varchar
         optional: true
+        description: An ArcGIS WHERE clause on the fields of the layer. Without it, all features of the area.
       - name: max_allowable_offset
         type: double
         optional: true
+        description: >
+          How far the outlines may move when they are simplified, in degrees: 0.0001, the default, is about 10 m, and
+          0 keeps every detail.
       - name: page_size
         type: bigint
         optional: true
+        description: The features per request, at least 1. Without it, 1000. The service returns at most 1000.
 
   - name: usfws_wetlands
     kind: table
@@ -48,12 +60,15 @@ functions:
     parameters:
       - name: bbox
         type: {name: array, element: double}
+        description: The area as ARRAY[west, south, east, north] in degrees of longitude and latitude.
       - name: where
         type: varchar
         optional: true
+        description: An ArcGIS WHERE clause on the fields of the layer. Without it, all features of the area.
       - name: page_size
         type: bigint
         optional: true
+        description: The features per request, at least 1. Without it, 500. The service returns at most 500.
 
 examples:
   - title: "Final Critical Habitat Features"
